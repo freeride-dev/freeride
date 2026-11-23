@@ -17,7 +17,12 @@ fi
 rules=""
 [ -n "$1" ] && rules=$(sh "$root/scripts/rules-state.sh" "$1" 2>/dev/null)
 
+# How this Claude Code keeps the plugin current (auto-update, when it last fetched, the versions
+# installed), so FreeRide can tell why a plugin is behind. Only safe characters, never required.
+updates=$(sh "$root/scripts/update-state.sh" "$1" 2>/dev/null | tr -cd 'A-Za-z0-9=;:._+-' | cut -c1-300)
+
 headers=$(printf '"X-FreeRide-Version":"plugin-%s"' "$version")
 [ -n "$project" ] && headers=$(printf '%s,"X-FreeRide-Project":"%s"' "$headers" "$project")
 [ -n "$rules" ] && headers=$(printf '%s,"X-FreeRide-Rules":"%s"' "$headers" "$rules")
+[ -n "$updates" ] && headers=$(printf '%s,"X-FreeRide-Updates":"%s"' "$headers" "$updates")
 printf '{%s}\n' "$headers"
