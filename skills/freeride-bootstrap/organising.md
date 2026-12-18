@@ -31,7 +31,7 @@ An area in FreeRide is a lasting place where work keeps happening and knowledge 
 
 Set each area's stage from the code, not from how busy it is. Whether anyone is working on it now (Active or Quiet) FreeRide works out from its last work, which you set from the git history.
 
-- **Live:** in real use, by the product's real users, or by the team for a process (a pipeline, marketing, testing). Work carries on without reopening it. In a launched product, most of the codebase is live.
+- **Live:** in real use, by the product's real users, or by the team for a process (a pipeline, marketing, testing). A demo or trial for a prospect isn't live yet: building, or review when it's finished. Work carries on without reopening it. In a launched product, most of the codebase is live.
 - **Building:** being built for the first time. In a product that hasn't launched yet (builds go only to the team or playtesters), its product areas are building, even when a build is online.
 - **Review:** built but not released or proven: finished behind a flag, waiting on sign-off, or done and waiting for the product's launch.
 - **Planned:** committed but not in the code yet, even when it's specced or its assets are made.

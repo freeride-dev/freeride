@@ -4,13 +4,13 @@ You build at AI speed. Your project keeps up.
 
 FreeRide is the project workspace built into your AI tools. Each project keeps one living record of everything you build and why. Your agents keep it up to date as they work and check it before they start, so every session begins caught up.
 
-It works in Claude Code, Claude chat and Cowork, Codex, the ChatGPT desktop app and Cursor, all on the same projects. Share a project and your team works from the same picture. Your projects live at [freeride.dev](https://freeride.dev).
+It works in Claude Code, Claude chat and Cowork, Codex, Cursor and ChatGPT, all on the same projects. Share a project and your team works from the same picture. Your projects live at [freeride.dev](https://freeride.dev).
 
 Free for individuals. Teams: [freeride.dev/pricing](https://freeride.dev/pricing). Docs: [freeride.dev/docs](https://freeride.dev/docs).
 
 ## Install
 
-FreeRide is in review for Claude's, OpenAI's and Cursor's plugin directories. Until it's listed, add it from this repository.
+In ChatGPT, add FreeRide from ChatGPT's plugin directory. In the other apps, add it from this repository.
 
 **Claude Code**
 
@@ -55,6 +55,10 @@ git clone https://github.com/freeride-dev/freeride ~/.cursor/plugins/local/freer
 
 Restart Cursor. The plugin updates itself.
 
+**ChatGPT**
+
+Open [FreeRide in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac64dfed2a48191917775cbd88874e7), add it and sign in. Then, in a new chat: *"Catch me up on <your project>."* For the desktop app's Work mode, use the Codex install above: OpenAI's directory also lists FreeRide for Codex, but the command adds all of it, including the reminders that keep work logged.
+
 ## Sign in
 
 The first time FreeRide connects, a browser window opens. Sign in with Google or email and approve. If it doesn't open:
@@ -63,6 +67,7 @@ The first time FreeRide connects, a browser window opens. Sign in with Google or
 - **Claude chat and Cowork:** in **Customize → Plugins → Yours**, open **FreeRide**'s **Connectors** tab and click **Connect**
 - **Codex:** run the install command again, or `codex mcp login freeride`
 - **Cursor:** select **Authenticate** on FreeRide in **Customize**
+- **ChatGPT:** connect FreeRide again from its page
 
 ## Set up a repo
 
