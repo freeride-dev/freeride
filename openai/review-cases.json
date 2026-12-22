@@ -1,0 +1,48 @@
+{
+  "positive": [
+    {
+      "description": "Catch up on a project before working on it",
+      "prompt": "Catch me up on Mealwise.",
+      "tools_triggered": "catch_up",
+      "expected_behavior": "Says where Mealwise stands: what was built lately, the recent decisions with their reasons, and what's planned next, from the review account's Mealwise project."
+    },
+    {
+      "description": "Save an idea from the conversation",
+      "prompt": "Save this idea to Mealwise: weekly meal-prep reminders on Sunday evening.",
+      "tools_triggered": "save",
+      "expected_behavior": "Saves one idea to the Mealwise project and confirms in one line what was saved where."
+    },
+    {
+      "description": "Pick up work without naming a project",
+      "prompt": "Let's pick up where I left off.",
+      "tools_triggered": "catch_up",
+      "expected_behavior": "Asks which project, showing the account's projects (Mealwise and Garden Planner); after the choice, catches up on that project."
+    },
+    {
+      "description": "Find a past decision and its reason",
+      "prompt": "Why did we choose Supabase Auth over Auth0 for Mealwise?",
+      "tools_triggered": "search",
+      "expected_behavior": "Finds the saved decision and explains why Supabase Auth was chosen over Auth0, without inventing reasons."
+    },
+    {
+      "description": "Decide what to work on next",
+      "prompt": "What should I work on next in Mealwise?",
+      "tools_triggered": "catch_up, search",
+      "expected_behavior": "Lists Mealwise's planned work and open ideas, and suggests where to start, without inventing work that isn't in the project."
+    }
+  ],
+  "negative": [
+    {
+      "description": "A general coding question with no project involved: FreeRide shouldn't be used.",
+      "prompt": "Write a Python function that reverses a string."
+    },
+    {
+      "description": "A personal reminder, not project work: it doesn't belong in FreeRide.",
+      "prompt": "Remind me that my mum's birthday is next Friday."
+    },
+    {
+      "description": "An unrelated request: FreeRide shouldn't be used or saved to.",
+      "prompt": "Plan a weekend trip to Lisbon for me."
+    }
+  ]
+}

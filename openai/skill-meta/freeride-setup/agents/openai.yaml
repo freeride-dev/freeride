@@ -1,0 +1,3 @@
+interface:
+  display_name: "Link a code folder"
+  short_description: "Connect a repository to its FreeRide project"

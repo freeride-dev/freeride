@@ -1,0 +1,3 @@
+interface:
+  display_name: "Organise an existing codebase"
+  short_description: "Turn a codebase into an organised FreeRide project"

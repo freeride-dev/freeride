@@ -7,8 +7,10 @@ description: Codex and Cursor (not Claude Code, which has /freeride:setup). Link
 
 **Show every change first and ask once. Never delete anything or touch what isn't FreeRide's.** If the user only asked how FreeRide is set up, do step 1, report briefly, and stop.
 
-**FreeRide's tools missing** (no `start_session`, `catch_up` and the rest in this conversation)? This skill comes with the plugin, so the plugin is installed: the sign-in has run out, and the app didn't renew it. Don't investigate. Ask the user to sign in again, then try again (if the tools still don't show, they start a new conversation):
-- Codex: `codex mcp login freeride` in a terminal; it opens the browser. You may run it for them with their approval. If `codex` isn't found, `curl -fsSL https://freeride.dev/install/codex.sh | sh` finds it and signs in too.
+**No code folder here?** Setup writes files into a repository, so it needs an app that can read and write the folder, such as a coding agent. In a chat with no folder, say so in one line: they can link the repo when they open it in their coding agent, and FreeRide already works in this chat without it.
+
+**FreeRide's tools missing** (no `start_session`, `catch_up` and the rest in this conversation)? This skill comes with the plugin, so the plugin is installed: its connection needs signing in again. Don't investigate. Ask the user to reconnect, then start a new conversation:
+- Codex: **Plugins → FreeRide → Connect**. It's the same FreeRide as in ChatGPT, so connecting it in either one works for both.
 - Cursor: **Authenticate** on the FreeRide plugin page.
 
 Go on with setup only if they asked for it.
@@ -47,9 +49,8 @@ Afterwards: exactly one `<!-- freeride-start -->` in `AGENTS.md`, and exactly on
 
 ## 5. Next steps for the user
 
-- Restart the agent in this repo so FreeRide picks up the link. First time, sign in when asked (Codex: `codex mcp login freeride`; Cursor: Authenticate on the FreeRide plugin page).
-- Codex only: Codex brings FreeRide up to date when it starts; if it still has an old version, run `curl -fsSL https://freeride.dev/install/codex.sh | sh` again (Cursor updates FreeRide itself every day). After each update Codex asks to review FreeRide's hooks: choose Trust all and continue. Until then it shows "Hook failed" lines, and FreeRide still works.
+- Start a new conversation in this repo so FreeRide picks up the link.
 - Cursor only: use Agent mode (Ask mode blocks FreeRide's tools). If Cursor asks before every FreeRide call, they can allow FreeRide's tools to run without asking.
 - Commit `.freeride.json`, `AGENTS.md` and the Claude file. The repo now works the same in Claude Code.
-- Optional, for Claude chat or ChatGPT (they don't read AGENTS.md): offer this line for claude.ai Settings → Instructions for Claude (or ChatGPT's Custom instructions), in a code block:
+- Optional, for Claude chat (it doesn't read AGENTS.md): offer this line for claude.ai Settings → Instructions for Claude, in a code block:
   `For my projects, use FreeRide: catch up on the project before we discuss it, and save new ideas and decisions to FreeRide, not to your built-in memory.`

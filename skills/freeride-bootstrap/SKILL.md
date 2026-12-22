@@ -13,6 +13,7 @@ Two readers use what you build:
 
 ## Ground rules
 
+- **It needs the code.** Bootstrap reads a repository, so it runs only where you can read the folder, such as a coding agent. In a chat with no folder, say so in one line and offer to start the project from what the user tells you instead.
 - **The repo is read-only.** Never edit, commit, push, install or run the project. Never print secrets: if a key or token appears, name the file only. The one exception is linking the repo to its project in step 0, with the user's yes: FreeRide's setup writes `.freeride.json` and the FreeRide block in the agent instructions file, and nothing else.
 - **Nothing false.** Every claim comes from a file you read, a commit, or the user's own words. When unsure, say so or leave it out. Wrong docs are worse than none.
 - **The team's words, not yours.** Names, groupings and descriptions follow how the team already talks about the project.
