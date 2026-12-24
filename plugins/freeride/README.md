@@ -1,8 +1,8 @@
 # FreeRide
 
-You build at AI speed. Your project keeps up.
+Build freely. It all comes together.
 
-FreeRide is the project workspace built into your AI tools. Each project keeps one living record of everything you build and why. Your agents keep it up to date as they work and check it before they start, so every session begins caught up.
+FreeRide is the self-organising workspace inside your AI tools. Think, plan and build with your agents, and your project organises itself as you go. Your agents record what they built and why, and check it before they start, so every session begins caught up.
 
 This plugin works in Claude Code, Claude chat and Cowork, all on the same projects. Share a project and your team works from the same picture. Your projects live at [freeride.dev](https://freeride.dev).
 
