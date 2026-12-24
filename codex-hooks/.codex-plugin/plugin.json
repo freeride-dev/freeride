@@ -1,0 +1,23 @@
+{
+  "name": "freeride-hooks",
+  "version": "1.0.0",
+  "description": "Short reminders for Codex on a computer, so your work gets logged in FreeRide. Goes with FreeRide from the plugin directory, which has the connection and the skills.",
+  "author": {
+    "name": "FreeRide",
+    "url": "https://freeride.dev"
+  },
+  "homepage": "https://freeride.dev/docs/codex",
+  "repository": "https://github.com/freeride-dev/freeride",
+  "license": "MIT",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "FreeRide Hooks",
+    "shortDescription": "Reminders to log your work",
+    "longDescription": "Short reminders for Codex on a computer: which FreeRide project a folder belongs to, and when to log work. They only speak in FreeRide projects and never block anything. Add FreeRide from the plugin directory too: it has the connection and the skills.",
+    "developerName": "FreeRide",
+    "category": "Productivity",
+    "websiteURL": "https://freeride.dev",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  }
+}

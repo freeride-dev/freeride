@@ -10,7 +10,7 @@ Free for individuals. Teams: [freeride.dev/pricing](https://freeride.dev/pricing
 
 ## Install
 
-In Claude chat and ChatGPT, add FreeRide from its page in the app's directory. In the other apps, add it from this repository.
+In Claude chat and ChatGPT, add FreeRide from its page in the app's directory. In the other apps, use the command below.
 
 **Claude Code**
 
@@ -27,19 +27,19 @@ For updates, turn on auto-update once: **/plugin → Marketplaces → freeride �
 
 Open [FreeRide in Claude](https://claude.ai/directory/connectors/freeride), add it, click **Connect** and sign in. Then, in a new chat: *"Catch me up on <your project>."*
 
-**Codex** (the app, the CLI and the ChatGPT desktop app's Work mode)
+**Codex** (the app, the CLI and the ChatGPT desktop app)
 
 ```
 curl -fsSL https://freeride.dev/install/codex.sh | sh
 ```
 
-It finds Codex (the apps keep their own copy), installs the plugin and signs you in. Restart Codex afterwards. Codex brings FreeRide up to date each time it starts. With the Codex CLI you can run the steps yourself:
+It adds FreeRide from OpenAI's plugin directory, and FreeRide Hooks from this repository: short reminders that keep your work logged. Then:
 
-```
-codex plugin marketplace add freeride-dev/freeride
-codex plugin add freeride@freeride
-codex mcp login freeride
-```
+1. Restart Codex.
+2. Open **Plugins → FreeRide** and connect it. If you use FreeRide in ChatGPT, it's connected already.
+3. Trust FreeRide Hooks in **Settings → Hooks**, or `/hooks` in the CLI.
+
+On Windows, add FreeRide from **Plugins** in Codex. The reminders don't run there yet.
 
 **Cursor**
 
@@ -51,7 +51,7 @@ Restart Cursor. The plugin updates itself.
 
 **ChatGPT**
 
-Open [FreeRide in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac64dfed2a48191917775cbd88874e7), add it and sign in. Then, in a new chat: *"Catch me up on <your project>."* For the desktop app's Work mode, use the Codex install above: OpenAI's directory also lists FreeRide for Codex, but the command adds all of it, including the reminders that keep work logged.
+Open [FreeRide in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac64dfed2a48191917775cbd88874e7), add it and sign in. Then, in a new chat: *"Catch me up on <your project>."* It's then in Codex too; the Codex command above adds the reminders.
 
 ## Sign in
 
@@ -59,9 +59,8 @@ The first time FreeRide connects, a browser window opens. Sign in with Google or
 
 - **Claude Code:** run `/mcp`
 - **Claude chat and Cowork:** click **Connect** on [FreeRide's page](https://claude.ai/directory/connectors/freeride)
-- **Codex:** run the install command again, or `codex mcp login freeride`
+- **Codex and ChatGPT:** open [FreeRide in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac64dfed2a48191917775cbd88874e7) and connect it again
 - **Cursor:** select **Authenticate** on FreeRide in **Customize**
-- **ChatGPT:** connect FreeRide again from its page
 
 ## Set up a repo
 

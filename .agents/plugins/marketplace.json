@@ -5,8 +5,8 @@
   },
   "plugins": [
     {
-      "name": "freeride",
-      "source": { "source": "local", "path": "./" },
+      "name": "freeride-hooks",
+      "source": { "source": "local", "path": "./codex-hooks" },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
