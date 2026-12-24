@@ -1,8 +1,8 @@
 # FreeRide
 
-You build at AI speed. Your project keeps up.
+Build freely. It all comes together.
 
-FreeRide is the project workspace built into your AI tools. Each project keeps one living record of everything you build and why. Your agents keep it up to date as they work and check it before they start, so every session begins caught up.
+FreeRide is the self-organising workspace inside your AI tools. Think, plan and build with your agents, and your project organises itself as you go. Your agents record what they built and why, and check it before they start, so every session begins caught up.
 
 It works in Claude Code, Claude chat and Cowork, Codex, Cursor and ChatGPT, all on the same projects. Share a project and your team works from the same picture. Your projects live at [freeride.dev](https://freeride.dev).
 
@@ -10,7 +10,7 @@ Free for individuals. Teams: [freeride.dev/pricing](https://freeride.dev/pricing
 
 ## Install
 
-In ChatGPT, add FreeRide from ChatGPT's plugin directory. In the other apps, add it from this repository.
+In Claude chat and ChatGPT, add FreeRide from its page in the app's directory. In the other apps, add it from this repository.
 
 **Claude Code**
 
@@ -23,15 +23,9 @@ Run them in Claude Code in your terminal. If it asks where to install, pick **In
 
 For updates, turn on auto-update once: **/plugin → Marketplaces → freeride → Enable auto-update**.
 
-**Claude chat and Cowork** (paid Claude plans)
+**Claude chat and Cowork**
 
-1. On claude.ai or in the Claude app, open **Customize → Plugins → Add → Add marketplace → Add from a repository**.
-2. Paste `https://github.com/freeride-dev/freeride` and click **Sync**, the button that adds it. No need to connect GitHub; if a note says auto-sync needs the Claude GitHub App, close it.
-3. Search **FreeRide** in Plugins and add it (click **Continue** if Claude warns that it runs code).
-4. In **Customize → Plugins → Yours**, click **FreeRide**, open its **Connectors** tab and click **Connect**. Keep Claude's settings (**Continue**, then **Add**) and sign in. You're connected when it says **Connected**; the plugin's switch alone isn't enough.
-5. In a new chat: *"Catch me up on <your project>."*
-
-FreeRide updates by itself while **Sync automatically** is on (**Add → Manage marketplaces**, **freeride**'s menu). Without it, use **Check for updates** in that menu, then **Update** on FreeRide. On the free plan, add `https://mcp.freeride.dev/mcp` as a custom connector instead (**Customize → Connectors → Add → Add custom connector**).
+Open [FreeRide in Claude](https://claude.ai/directory/connectors/freeride), add it, click **Connect** and sign in. Then, in a new chat: *"Catch me up on <your project>."*
 
 **Codex** (the app, the CLI and the ChatGPT desktop app's Work mode)
 
@@ -64,7 +58,7 @@ Open [FreeRide in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac64dfed
 The first time FreeRide connects, a browser window opens. Sign in with Google or email and approve. If it doesn't open:
 
 - **Claude Code:** run `/mcp`
-- **Claude chat and Cowork:** in **Customize → Plugins → Yours**, open **FreeRide**'s **Connectors** tab and click **Connect**
+- **Claude chat and Cowork:** click **Connect** on [FreeRide's page](https://claude.ai/directory/connectors/freeride)
 - **Codex:** run the install command again, or `codex mcp login freeride`
 - **Cursor:** select **Authenticate** on FreeRide in **Customize**
 - **ChatGPT:** connect FreeRide again from its page
