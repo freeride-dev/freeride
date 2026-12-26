@@ -4,7 +4,7 @@ description: Claude Code only. Check how FreeRide is set up in this repo (read o
 
 Check FreeRide's setup in this repo and report it in a short, plain list. **Don't change anything.**
 
-1. **Linked project:** read `.freeride.json`. If it has a project id, call `catch_up` with it and report the project's name. If there's no file, say the repo isn't linked to the plugin.
+1. **Linked project:** read `.freeride.json`, in this folder or the nearest one above it, up to the git root (the files below are in that same folder). If it has a project id, call `catch_up(project_id: "<id>")` and report the project's name. If there's no file, say the repo isn't linked to the plugin.
 2. **FreeRide connections Claude Code can see.** There should be exactly one per repo:
    - the plugin (`plugin:freeride:freeride`);
    - an older connection in this repo's `.mcp.json` (a server pointing at `mcp.freeride.dev`). It only counts if it's still switched on: not listed in `disabledMcpjsonServers` in `.claude/settings.local.json` or `.claude/settings.json`;

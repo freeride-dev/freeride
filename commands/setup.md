@@ -6,7 +6,7 @@ Set up FreeRide for this repo. **Show every change first and ask once. Never del
 
 ## 1. Look (read only)
 
-- `.freeride.json`: which `project` id?
+- `.freeride.json`: which `project` id? Look in this folder, then the ones above it, up to the git root. If it's above, the repo is already linked there: look and work in that folder, and never add a second link here unless the user asks for one. If there's none, work in the git root.
 - `.mcp.json`: a server pointing at `mcp.freeride.dev` is an older setup (`npx freeride init`). Note its name and `?project=<id>`.
 - FreeRide blocks (`<!-- freeride-start -->` … `<!-- freeride-end -->`) in `CLAUDE.md`, `.claude/CLAUDE.md`, `AGENTS.md`: how many in each, and do they match their template (`${CLAUDE_PLUGIN_ROOT}/templates/claude-md-block.md` for the Claude file, `${CLAUDE_PLUGIN_ROOT}/templates/agents-md-block.md` for `AGENTS.md`)?
 - Old hook scripts in `.claude/hooks/` (`post-compact-reminder.sh`, `pre-edit-freeride-nudge.sh`, `post-edit-tracking-nudge.sh`, `post-build-tracking-nudge.sh`) and the entries running them in `.claude/settings.json` / `.claude/settings.local.json`.
@@ -15,7 +15,7 @@ Set up FreeRide for this repo. **Show every change first and ask once. Never del
 
 ## 2. Project
 
-- `.freeride.json` has one → confirm its name with `catch_up`.
+- `.freeride.json` has one → confirm its name with `catch_up(project_id: "<id>")`.
 - Older setup has `?project=<id>` → use it, so existing work stays connected; confirm with `catch_up`.
 - Neither → `list_projects` and ask. Offer `create(kind: "project", name, description)` if none fits.
 - FreeRide says this account can't open the linked project → stop: tell the user what it said, change nothing, and don't offer to link the repo to another project. The link is committed for the whole team. If the user asks to move the repo anyway, warn them first that committing the change moves everyone who pulls it.
@@ -45,7 +45,7 @@ Wait for a yes. Do only what's approved. If the user already said yes to linking
 
 ## 4. Apply and check
 
-Use Write and Edit, not shell commands. Keep JSON valid. Then check: exactly one `<!-- freeride-start -->` across `CLAUDE.md` and `.claude/CLAUDE.md`, exactly one in `AGENTS.md`; edited JSON parses; the old server is in `disabledMcpjsonServers`; old hook entries are gone; `claude.ai freeride` is in `deniedMcpServers` if approved. Touch `.gitignore` only to make sure `.freeride.json` isn't ignored. Running setup again must change nothing but the blocks' contents.
+Use Write and Edit, not shell commands. Keep JSON valid. Then check: exactly one `<!-- freeride-start -->` across `CLAUDE.md` and `.claude/CLAUDE.md`, exactly one in `AGENTS.md`; each block's `<!-- freeride-rules: … -->` date is its own template's (the two differ); edited JSON parses; the old server is in `disabledMcpjsonServers`; old hook entries are gone; `claude.ai freeride` is in `deniedMcpServers` if approved. Touch `.gitignore` only to make sure `.freeride.json` isn't ignored. Running setup again must change nothing but the blocks' contents.
 
 ## 5. Next steps for the user
 

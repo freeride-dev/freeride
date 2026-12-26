@@ -1,8 +1,8 @@
 {
   "name": "freeride",
   "displayName": "FreeRide",
-  "version": "1.0.0",
-  "description": "The project workspace built into your AI tools. Your agents keep every project's areas, decisions, ideas and docs up to date as they work.",
+  "version": "1.0.1",
+  "description": "The self-organising workspace inside your AI tools. Think, plan and build with your agents, and your project organises itself as you go.",
   "author": {
     "name": "FreeRide",
     "url": "https://freeride.dev"

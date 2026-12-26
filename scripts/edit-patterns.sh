@@ -26,3 +26,16 @@ count_edits() {
 is_write_command() {
   printf '%s' "$1" | grep -qE "$WRITE_CMD_RE"
 }
+
+# The transcript text $1 up to the tool call with id $2: without its line, or with it
+# when $3 is "through". Claude Code writes a call, and any made at the same time, before
+# its hooks run, so without this an edit is taken for an earlier one. All of the text
+# when the call isn't in it (Codex, or a transcript that lags behind).
+up_to_call() {
+  at=""
+  [ -n "$2" ] && at=$(printf '%s\n' "$1" | grep -nF "\"id\":\"$2\"" | head -n 1 | cut -d: -f1)
+  [ -n "$at" ] || { printf '%s\n' "$1"; return 0; }
+  [ "$3" = "through" ] || at=$((at - 1))
+  [ "$at" -gt 0 ] && printf '%s\n' "$1" | head -n "$at"
+  return 0
+}

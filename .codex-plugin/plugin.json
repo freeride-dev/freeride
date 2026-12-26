@@ -1,7 +1,7 @@
 {
   "name": "freeride",
-  "version": "1.0.0",
-  "description": "The project workspace built into your AI tools. Your agents keep every project's areas, decisions, ideas and docs up to date as they work.",
+  "version": "1.0.1",
+  "description": "The self-organising workspace inside your AI tools. Think, plan and build with your agents, and your project organises itself as you go.",
   "author": {
     "name": "FreeRide",
     "url": "https://freeride.dev"
@@ -25,7 +25,7 @@
   "interface": {
     "displayName": "FreeRide",
     "shortDescription": "Project workspace for your AI",
-    "longDescription": "FreeRide keeps each project's areas, ideas, decisions, docs and work history in one place your AI agents keep current, and shows it to you in a dashboard. The same project follows you across Codex, Claude Code, Cursor and ChatGPT.",
+    "longDescription": "The self-organising workspace inside your AI tools. Think, plan and build with your agents, and your project organises itself as you go. The same project follows you across Codex, Claude Code, Cursor and ChatGPT.",
     "developerName": "FreeRide",
     "category": "Productivity",
     "capabilities": [

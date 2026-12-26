@@ -37,8 +37,10 @@ if [ -n "$TOOL_COMMAND" ] && ! is_write_command "$TOOL_COMMAND"; then
   exit 0
 fi
 
-# Count edits (edit tools and shell commands that write files) since the last tracking call
-EDIT_COUNT=$(count_edits "$RECENT")
+# Count edits (edit tools and shell commands that write files) since the last tracking
+# call, up to this one: of several made at once, only the third asks.
+CALL_ID=$(echo "$INPUT" | jq -r '.tool_use_id // empty' 2>/dev/null)
+EDIT_COUNT=$(count_edits "$(up_to_call "$RECENT" "$CALL_ID" through)")
 
 # Check complete_work wasn't called since tracking point
 HAS_COMPLETE=$(echo "$RECENT" | grep -cE '"name":"mcp__[^"]*__complete_work"|"toolName":"complete_work"' || true)

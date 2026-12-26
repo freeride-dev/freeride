@@ -1,12 +1,12 @@
 {
   "name": "freeride",
   "owner": { "name": "FreeRide", "url": "https://freeride.dev" },
-  "description": "FreeRide: the project workspace built into your AI tools.",
+  "description": "FreeRide: the self-organising workspace inside your AI tools.",
   "plugins": [
     {
       "name": "freeride",
       "source": "./",
-      "description": "The project workspace built into your AI tools: catch up on any project, save ideas and decisions, and track build work in linked repos."
+      "description": "The self-organising workspace inside your AI tools: catch up on any project, save ideas and decisions, and track build work in linked repos."
     }
   ]
 }

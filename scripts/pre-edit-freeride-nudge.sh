@@ -3,9 +3,9 @@
 # agent that FreeRide is connected before code changes begin. Fires once per
 # work stretch — before the first edit since the last complete_work/start_session.
 #
-# This fires BEFORE the edit, so the current edit isn't in the transcript yet.
-# If any prior Edit/Write exists since the last tracking call, this isn't the
-# first edit — stay silent.
+# This fires BEFORE the edit, but the transcript may already hold it, so only
+# what comes before it counts (up_to_call). If any prior Edit/Write exists since
+# the last tracking call, this isn't the first edit — stay silent.
 
 INPUT=$(cat)
 . "$(dirname "$0")/edit-patterns.sh"
@@ -21,7 +21,9 @@ RECENT=$(tail -500 "$TRANSCRIPT")
 
 # Find the last FreeRide tracking call (complete_work or start_session).
 LAST_TRACKED_LINE=$(echo "$RECENT" | grep -nE '"name":"mcp__[^"]*__(complete_work|start_session)"' | tail -1 | cut -d: -f1)
+TRACKED=""
 if [ -n "$LAST_TRACKED_LINE" ]; then
+  TRACKED=$(echo "$RECENT" | sed -n "${LAST_TRACKED_LINE}p")
   RECENT=$(echo "$RECENT" | tail -n +"$((LAST_TRACKED_LINE + 1))")
 fi
 
@@ -38,8 +40,19 @@ fi
 
 # If there are already edits (edit tools or shell writes) since the last
 # tracking point, this isn't the first edit — stay silent.
-if [ "$(count_edits "$RECENT")" -gt 0 ]; then
+CALL_ID=$(echo "$INPUT" | jq -r '.tool_use_id // empty' 2>/dev/null)
+if [ "$(count_edits "$(up_to_call "$RECENT" "$CALL_ID")")" -gt 0 ]; then
   exit 0
+fi
+
+# Say it once per stretch. Of several edits made at once, none may be in the
+# transcript yet, so a note is kept: an empty folder named after a checksum of
+# this conversation and its last tracking call. mkdir lets only one make it.
+NOTES="$HOME/.freeride/nudged"
+STRETCH=$(printf '%s %s' "$TRANSCRIPT" "$TRACKED" | cksum | tr ' ' '-')
+if mkdir -p "$NOTES" 2>/dev/null && [ -w "$NOTES" ]; then
+  mkdir "$NOTES/$STRETCH" 2>/dev/null || exit 0
+  find "$NOTES" -mindepth 1 -maxdepth 1 -type d -mtime +30 -exec rmdir {} + 2>/dev/null
 fi
 
 # First Edit/Write since last tracking call, no FreeRide engagement — nudge.

@@ -4,25 +4,38 @@
 # is the backup for repos that don't have it. Whatever this prints is added to
 # the agent's context.
 
-dir="${CLAUDE_PROJECT_DIR:-$PWD}"
-root=$(dirname "$0")/..
+# Lines between "[other apps]" marks are for Codex and Cursor; the version for
+# Claude's directory is built without them (scripts/build-claude-plugin.py).
 
+dir="${CLAUDE_PROJECT_DIR:-.}"
+root=$(dirname "$0")/..
+. "$(dirname "$0")/project-dir.sh"
+# In a subfolder of a linked repo, everything below is about the linked folder.
+linked=$(project_dir "$dir")
+[ -n "$linked" ] && dir=$linked
+
+# [other apps]
 # Which agent runs this: Cursor sets CURSOR_PROJECT_DIR (and CLAUDE_PROJECT_DIR),
 # Codex sets PLUGIN_ROOT but not CLAUDE_PROJECT_DIR, Claude Code the rest.
 # Codex and Cursor read AGENTS.md; Claude Code reads CLAUDE.md.
 reads_agents_md() {
   [ -n "$CURSOR_PROJECT_DIR" ] || { [ -z "$CLAUDE_PROJECT_DIR" ] && [ -n "$PLUGIN_ROOT" ]; }
 }
+# [/other apps]
 has_block() {
+  # [other apps]
   if reads_agents_md; then
     grep -qs "freeride-start" "$dir/AGENTS.md"
-  else
-    grep -qs "freeride-start" "$dir/CLAUDE.md" "$dir/.claude/CLAUDE.md"
+    return
   fi
+  # [/other apps]
+  grep -qs "freeride-start" "$dir/CLAUDE.md" "$dir/.claude/CLAUDE.md"
 }
+# [other apps]
 # AGENTS.md has its own version of the block (templates/agents-md-block.md:
 # start_session once per conversation); CLAUDE.md keeps claude-md-block.md.
 stamp_of() { sed -n 's/.*<!-- freeride-rules: \([0-9-]*\) -->.*/\1/p' "$1" | head -n 1; }
+# [/other apps]
 
 # An old `freeride init` connection that's still switched on. /freeride:setup
 # switches it off with disabledMcpjsonServers instead of editing .mcp.json.
@@ -31,7 +44,7 @@ old_connection() {
   ! cat "$dir/.claude/settings.local.json" "$dir/.claude/settings.json" 2>/dev/null | tr -d '\n' | grep -qE '"disabledMcpjsonServers"[^]]*"freeride"'
 }
 
-if [ ! -f "$dir/.freeride.json" ]; then
+if [ -z "$linked" ]; then
   if old_connection; then
     echo "FreeRide: this repo has its own FreeRide connection (.mcp.json) and the FreeRide plugin is installed too, so FreeRide's tools appear twice. Use the repo's own FreeRide tools (the ones whose names don't start with mcp__plugin_freeride) — they know this repo's project. Running the FreeRide setup (/freeride:setup in Claude Code) switches the repo to the plugin and removes the duplicate."
   fi
@@ -39,7 +52,6 @@ if [ ! -f "$dir/.freeride.json" ]; then
   # repo: the plugin remembers in ~/.freeride/offered (never inside the repo).
   # Empty folders, non-git folders and old setups get nothing.
   top=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
-  [ -f "$top/.freeride.json" ] && exit 0
   old_connection && exit 0
   seen="$HOME/.freeride/offered/$(printf '%s' "$top" | cksum | cut -d' ' -f1)"
   [ -f "$seen" ] && exit 0
@@ -56,6 +68,7 @@ fi
 project=$(sed -n 's/.*"project"[[:space:]]*:[[:space:]]*"\([0-9a-fA-F-]\{36\}\)".*/\1/p' "$dir/.freeride.json" | head -n 1)
 echo "This repo is linked to FreeRide project $project. Pass this id as project_id to start_session (and to other FreeRide tools if FreeRide asks which project)."
 
+# [other apps]
 # Cursor can't tell the server about the repo's rules block (it sends no
 # per-repo headers), so an out-of-date block is refreshed from here, with the
 # plugin's own block. Claude Code and Codex get the same instruction from the
@@ -98,10 +111,13 @@ if [ -n "$CURSOR_PROJECT_DIR" ] && has_block; then
     fi
   fi
 fi
+# [/other apps]
 
 if ! has_block; then
   template="$root/templates/claude-md-block.md"
+  # [other apps]
   reads_agents_md && template="$root/templates/agents-md-block.md"
+  # [/other apps]
   sed -e '/freeride-start/d' -e '/freeride-end/d' "$template"
   echo "(These FreeRide rules come from the FreeRide plugin because this repo's CLAUDE.md or AGENTS.md doesn't have them. The FreeRide setup can add them: /freeride:setup in Claude Code; in Codex or Cursor, ask the agent to set up FreeRide for this repo.)"
 fi
